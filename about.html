@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlackPink Fashion Gallery</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, black, pink);
+            color: white;
+            text-align: center;
+        }
+        header {
+            background: black;
+            padding: 20px;
+        }
+        header h1 {
+            margin: 0;
+            color: pink;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+        }
+        nav ul li {
+            display: inline;
+            margin: 0 15px;
+        }
+        nav ul li a {
+            color: pink;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+        .item {
+            border: 2px solid pink;
+            padding: 10px;
+            border-radius: 10px;
+            background: black;
+        }
+        .item img {
+            width: 200px;
+            height: 250px;
+            border-radius: 10px;
+        }
+        .item p {
+            color: pink;
+            font-weight: bold;
+        }
+        .search-container {
+            margin: 20px;
+        }
+        .search-container input {
+            padding: 10px;
+            width: 200px;
+            border-radius: 5px;
+            border: none;
+        }
+        .search-container button {
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+            background: pink;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>BlackPink Fashion Gallery</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="gallary.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <div class="search-container">
+        <input type="text" id="searchBox" placeholder="Search by color...">
+        <button onclick="filterGallery()">Search</button>
+    </div>
+    
+    <section class="gallery" id="gallery">
+        <div class="item" data-color="black">
+            <img src="lengha 2.jpg" alt="Black Dress">
+            <p>Classic Black</p>
+        </div>
+        <div class="item" data-color="pink">
+            <img src="lehnga.jpg" alt="Pink Dress">
+            <p>Elegant Pink</p>
+        </div>
+        <div class="item" data-color="black">
+            <img src="Indian.jpg" alt="Black Outfit">
+            <p>Trendy Black</p>
+        </div>
+        <div class="item" data-color="pink">
+            <img src="In.jpg" alt="Pink Outfit">
+            <p>Stylish Pink</p>
+        </div>
+    </section>
+    
+    <footer>
+        <p>&copy; 2025 BlackPink Fashion. All Rights Reserved.</p>
+    </footer>
+    
+    <script>
+        function filterGallery() {
+            let searchValue = document.getElementById('searchBox').value.toLowerCase();
+            let items = document.querySelectorAll('.item');
+            
+            items.forEach(item => {
+                let color = item.getAttribute('data-color');
+                if (color.includes(searchValue) || searchValue === "") {
+                    item.style.display = "block";
+                } else {
+                    item.style.display = "none";
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="contact.css">
+    <script defer src="script.js"></script>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            document.getElementById("contact-form").addEventListener("submit", function(event) {
+                event.preventDefault();
+                let name = document.getElementById("name").value.trim();
+                let email = document.getElementById("email").value.trim();
+                let message = document.getElementById("message").value.trim();
+                let statusMessage = document.getElementById("status-message");
+
+                if (name === "" || email === "" || message === "") {
+                    statusMessage.style.color = "red";
+                    statusMessage.textContent = "Please fill out all fields!";
+                } else {
+                    statusMessage.style.color = "#ff69b4";
+                    statusMessage.textContent = "Message sent successfully!";
+                    document.getElementById("contact-form").reset();
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Contact Us</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="gallary.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section class="contact-container">
+        <h2>Get in Touch</h2>
+        <p>Have questions? Feel free to reach out!</p>
+        <form id="contact-form">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="email" id="email" placeholder="Your Email" required>
+            <textarea id="message" placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+        <p id="status-message"></p>
+    </section>
+    
+    <footer>
+        <p>&copy; 2025 Fashion World. All rights reserved.</p>
+    </footer>
+</body>
+</html>

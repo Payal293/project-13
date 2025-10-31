@@ -1,0 +1,63 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, black, pink);
+    color: white;
+    text-align: center;
+}
+header {
+    background: black;
+    padding: 20px;
+}
+header h1 {
+    margin: 0;
+    color: pink;
+}
+nav ul {
+    list-style: none;
+    padding: 0;
+}
+nav ul li {
+    display: inline;
+    margin: 0 15px;
+}
+nav ul li a {
+    color: pink;
+    text-decoration: none;
+    font-weight: bold;
+}
+.hero {
+    padding: 50px;
+    background: rgba(255, 192, 203, 0.2);
+    border-radius: 10px;
+    margin: 20px;
+}
+.fashion-trends {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+.trend {
+    border: 2px solid pink;
+    padding: 10px;
+    border-radius: 10px;
+    background: black;
+}
+.trend img {
+    width: 200px;
+    height: 250px;
+    border-radius: 10px;
+}
+.trend p {
+    color: pink;
+    font-weight: bold;
+}
+footer {
+    background: black;
+    padding: 10px;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+    color: pink;
+}
